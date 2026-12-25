@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261225233150">
+<meta name="build" content="20261225234157">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -2278,6 +2278,21 @@ header.site nav .cta{padding:11px 20px;font-size:.98rem;box-shadow:0 0 0 0 rgba(
  .herobtn{width:100%;text-align:center;box-sizing:border-box}
 }
 @media(prefers-reduced-motion:reduce){header.site nav .cta{animation:none}}
+/* animação da marca (hero) */
+.scanmark{display:flex;align-items:center;gap:14px;margin:0 0 26px;color:#F4F0EA;font-family:Outfit,sans-serif}
+.scanmark svg{width:76px;height:76px;overflow:visible;flex:none}
+.scanmark .smd{fill:none;stroke:#F4F0EA;stroke-width:6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:smdraw 1.1s cubic-bezier(.5,0,.2,1) .15s forwards}
+.scanmark .smb{fill:none;stroke:#D9A679;stroke-width:5.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:smdraw .55s ease-out forwards}
+.scanmark .smb:nth-of-type(2){animation-delay:.95s}.scanmark .smb:nth-of-type(3){animation-delay:1.15s}.scanmark .smb:nth-of-type(4){animation-delay:1.35s}
+.scanmark .smbeam{stroke:#D9A679;stroke-width:2;stroke-linecap:round;opacity:0;animation:smscan 8s ease-in-out 2s infinite}
+.scanmark .smt{font-size:19px;font-weight:500;letter-spacing:7px;opacity:0;white-space:nowrap;animation:smtxt 1.1s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
+.scanmark .smt b{color:#D9A679;font-weight:600}
+@keyframes smdraw{to{stroke-dashoffset:0}}
+@keyframes smtxt{from{opacity:0;letter-spacing:12px}to{opacity:1;letter-spacing:3px}}
+@keyframes smscan{0%{opacity:0;transform:translateY(0)}3%{opacity:.95}14%{opacity:.95;transform:translateY(56px)}17%,100%{opacity:0;transform:translateY(56px)}}
+@media(max-width:480px){.scanmark svg{width:60px;height:60px}.scanmark .smt{font-size:14px}.scanmark{gap:10px}@keyframes smtxt{from{opacity:0;letter-spacing:9px}to{opacity:1;letter-spacing:2px}}}
+@media(prefers-reduced-motion:reduce){.scanmark *{animation:none!important}.scanmark .smd,.scanmark .smb{stroke-dashoffset:0}.scanmark .smt{opacity:1;letter-spacing:3px}.scanmark .smbeam{display:none}}
+
 
 html:not(.teste) .fab,html:not(.teste) .tp,html:not(.teste) .tpv,html:not(.teste) [data-test]{display:none!important}
 </style>
@@ -4392,6 +4407,7 @@ function vHome() {
   const c = cfg();
   return `
   <section class="hero dark"><div class="spot"></div><div class="wrap">
+    <div class="scanmark" role="img" aria-label="DiagnosticScan"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="smd" pathLength="1" d="M26 18H48A32 32 0 0 1 48 82H26Z"/><path class="smb" pathLength="1" d="M38 36H62"/><path class="smb" pathLength="1" d="M38 50H70"/><path class="smb" pathLength="1" d="M38 64H56"/><path class="smbeam" d="M22 22H76" /></svg><span class="smt" aria-hidden="true">DIAGNOSTIC<b>SCAN</b></span></div>
     <div class="eyebrow">Diagnósticos · Imagem Comunicação</div>
     <h1>O que as pessoas <em>enxergam</em><br>quando chegam até a sua marca?</h1>
     <p class="lead">Escolha por onde começar: o que a marca quer transmitir, os dois lados juntos num só relatório, ou como você aparece no Google.</p>
