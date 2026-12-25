@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261225224536">
+<meta name="build" content="20261225224633">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -4369,9 +4369,9 @@ const VIDEOS = [
   {n:'11', f:'11-antes-de-te-chamar-o-cliente-ja-procurou', t:'Antes de te chamar, o cliente já procurou', d:'0:42 · Diagnóstico de Perfil'},
   {n:'12', f:'12-por-dentro-do-pdf', t:'Por dentro do PDF', d:'0:34 · Diagnóstico de Perfil'}
 ];
-function videoCard(v) {
+function videoCard(v, i) {
   if (v.soon) return `<div class="vcard soon"><div class="vbox"><div class="vsoon">EM BREVE</div></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
-  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=4" alt="" loading="lazy"><span class="vnum">${v.n}/10</span><span class="vplay"></span><button type="button" class="vexp" aria-label="Ampliar vídeo em tela cheia" title="Ampliar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
+  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=5" alt="" loading="lazy"><span class="vnum">${String(i+1).padStart(2,"0")}/10</span><span class="vplay"></span><button type="button" class="vexp" aria-label="Ampliar vídeo em tela cheia" title="Ampliar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
 }
 function vidsScroll(dir) { const el = document.getElementById('vids'); if (!el) return; const cs = [...el.querySelectorAll('.vcard')]; if (!cs.length) return; const R = el.getBoundingClientRect(), mid = R.left + R.width / 2; let k = 0, best = 1e9; cs.forEach((c, i) => { const q = c.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < best) { best = d; k = i; } }); k = Math.max(0, Math.min(cs.length - 1, k + dir)); const q = cs[k].getBoundingClientRect(); el.scrollTo({ left: el.scrollLeft + (q.left + q.width / 2 - mid), behavior: 'smooth' }); }
 function bindVideos() {
@@ -4381,7 +4381,7 @@ function bindVideos() {
       document.querySelectorAll('#vids video').forEach((x) => { x.pause(); x.closest('.vbox').classList.remove('on'); x.remove(); });
       const v = document.createElement('video');
       v.src = 'videos/' + b.dataset.f + '.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
-      v.poster = 'videos/' + b.dataset.f + '.jpg?v=4';
+      v.poster = 'videos/' + b.dataset.f + '.jpg?v=5';
       b.appendChild(v); b.classList.add('on');
     };
     b.addEventListener('click', (e) => { if (!b.classList.contains('on')) { e.preventDefault(); play(); } });
@@ -4436,7 +4436,7 @@ function vHome() {
   <section class="s" id="videos" style="background:var(--g8);color:var(--t2);padding-bottom:30px"><div class="wrap">
     <div class="eyebrow">Em vídeo</div><h2 style="color:#fff">O que a gente olha no seu perfil,<br><em>em menos de 1 minuto</em></h2>
     <p style="max-width:660px;color:var(--t3)">Uma série curta, um tema por vídeo. Toque para assistir.</p>
-    <div class="vids" id="vids">${VIDEOS.map(videoCard).join('')}</div>
+    <div class="vids" id="vids">${VIDEOS.map((v,i)=>videoCard(v,i)).join('')}</div>
     <div class="vdots" id="vdots" aria-label="Escolher vídeo"></div>
     <div class="vnav"><button class="btn lt" type="button" onclick="vidsScroll(-1)" aria-label="Anterior">←</button><button class="btn lt" type="button" onclick="vidsScroll(1)" aria-label="Próximo">→</button></div>
   </div></section>
@@ -5623,7 +5623,7 @@ lb.querySelector('.vx').addEventListener('click',close);lb.addEventListener('cli
 let tm=null;function paint(){const v=lb&&lb.querySelector('video'),c=lb&&lb.querySelector('.vbgc');if(!v||!c||v.readyState<2||getComputedStyle(c).display==='none')return;try{c.getContext('2d').drawImage(v,0,0,c.width,c.height)}catch(e){}}
 function close(){clearInterval(tm);if(!lb)return;const v=lb.querySelector('video');if(v){v.pause();v.remove()}lb.classList.remove('open');document.body.classList.remove('vlbon')}
 function open(box){if(!lb)mk();const f=box.dataset.f;let t=0;const inl=box.querySelector('video');if(inl){t=inl.currentTime||0;inl.pause()}
-const v=document.createElement('video');v.src='videos/'+f+'.mp4';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.poster='videos/'+f+'.jpg?v=4';
+const v=document.createElement('video');v.src='videos/'+f+'.mp4';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.poster='videos/'+f+'.jpg?v=5';
 v.addEventListener('loadedmetadata',()=>{if(t>0)try{v.currentTime=t}catch(e){}});lb.insertBefore(v,lb.querySelector('.vx'));['loadeddata','seeked','play','pause','timeupdate'].forEach(ev=>v.addEventListener(ev,paint));clearInterval(tm);tm=setInterval(paint,120);lb.classList.toggle('cov',!NEEDS_CEL.has(f.slice(0,2)));lb.classList.add('open');document.body.classList.add('vlbon');const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vexp');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(b.closest('.vbox'))},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
