@@ -11,7 +11,8 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
       rel="stylesheet"
     />
-    <style>html,body{width:100%;overscroll-behavior-x:none}body{touch-action:pan-y;position:relative}.vids,.cmpw,.track{touch-action:pan-x pan-y}
+    <style>@media(max-width:640px){.eyebrow,.newtag,.vnum,.tag{font-size:12.5px!important}}
+html,body{width:100%;overscroll-behavior-x:none}body{touch-action:pan-y;position:relative}.vids,.cmpw,.track{touch-action:pan-x pan-y}
 .btn{white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
 html,body{overflow-x:hidden;max-width:100%}@supports(overflow:clip){html,body{overflow-x:clip}}
 :root {
@@ -1028,7 +1029,7 @@ tr.click:hover {
 .cmp tfoot td{font-weight:700;background:var(--t2)}
 .cmpw{overflow-x:auto}
 .cmp{min-width:560px}
-@media(max-width:640px){.cmpw{overflow-x:visible}.cmp{min-width:0;table-layout:fixed;font-size:12.5px}.cmp th,.cmp td{padding:9px 6px;overflow-wrap:anywhere;hyphens:auto}.cmp th:first-child,.cmp td:first-child{width:42%;padding-left:10px}.cmp thead th{font-size:10px;line-height:1.25;letter-spacing:0;hyphens:none;overflow-wrap:normal;word-break:normal;padding:9px 4px}.cmp thead th:first-child{padding-left:10px}.cmp thead th small{font-size:9px;letter-spacing:0}}
+@media(max-width:640px){.cmpw{overflow-x:visible}.cmp{min-width:0;table-layout:fixed;font-size:12.5px}.cmp th,.cmp td{padding:9px 6px;overflow-wrap:anywhere;hyphens:auto}.cmp th:first-child,.cmp td:first-child{width:42%;padding-left:10px}.cmp thead th{font-size:13.5px;line-height:1.25;letter-spacing:0;hyphens:none;overflow-wrap:normal;padding:10px 4px;text-transform:none}.cmp thead th:first-child{padding-left:10px;font-size:12.5px}.cmp .lg{display:none}.cmp thead th small{font-size:12.5px;letter-spacing:0;margin-top:4px}.cmp td:first-child{font-size:13.5px}}
 .garantia{display:flex;gap:14px;align-items:flex-start;max-width:600px;margin-top:18px;padding:14px 16px;border:1px dashed var(--acc);border-radius:12px;background:rgba(217,166,121,.10)}
 .garantia b{display:block}
 .garantia .gi{flex:0 0 34px;height:34px;border-radius:50%;background:var(--acc);color:var(--g8);display:flex;align-items:center;justify-content:center;font-weight:700}
@@ -4454,7 +4455,7 @@ function vHome() {
   <section class="s" id="autoridade"><div class="wrap">
     <div class="eyebrow">Novo · Diagnóstico de Autoridade</div><h2>Quem você é + como você aparece<br><em>= autoridade</em></h2>
     <p style="max-width:700px">Autoridade nasce quando o que a marca quer transmitir e o que o perfil mostra dizem a mesma coisa. Aqui juntamos o <b>Diagnóstico de Perfil Completo</b> e o <b>Arquétipo, com a aplicação estratégica,</b> num <b>relatório único</b>: um @, um questionário, um pagamento e um só plano de 4 semanas.</p>
-    <div class="cmpw reveal"><table class="cmp"><thead><tr><th>O que você recebe</th><th>Diagnóstico de Arquétipo<small>4x de ${brl(parc4(c.arqExpress))}</small></th><th class="rec">Diagnóstico de Autoridade<small>RECOMENDADO · 4x de ${brl(parc4(c.autoridade))}</small></th></tr></thead><tbody>
+    <div class="cmpw reveal"><table class="cmp"><thead><tr><th>O que você recebe</th><th><span class="lg">Diagnóstico de </span>Arquétipo<small>4x de <span style="white-space:nowrap">${brl(parc4(c.arqExpress))}</span></small></th><th class="rec"><span class="lg">Diagnóstico de </span>Autoridade<small><span class="lg">RECOMENDADO · </span>4x de <span style="white-space:nowrap">${brl(parc4(c.autoridade))}</span></small></th></tr></thead><tbody>
       <tr><td>Seu arquétipo principal e o toque secundário</td><td class="y">✓</td><td class="y rec">✓</td></tr>
       <tr><td>Percebido x pretendido, arquétipo por arquétipo</td><td class="y">✓</td><td class="y rec">✓</td></tr>
       <tr><td>Suas palavras x o que o perfil mostra</td><td class="y">✓</td><td class="y rec">✓</td></tr>
