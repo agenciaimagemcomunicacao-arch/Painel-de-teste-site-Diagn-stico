@@ -11,7 +11,15 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
       rel="stylesheet"
     />
-    <style>@media(max-width:640px){.eyebrow,.newtag,.vnum,.tag{font-size:12.5px!important}}
+    <style>
+.vexp{position:absolute;right:10px;bottom:10px;z-index:4;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(35,34,36,.78);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vexp:active{transform:scale(.94)}
+#vlb{position:fixed;inset:0;z-index:99999;background:#000;display:none;align-items:center;justify-content:center;touch-action:none}
+#vlb.open{display:flex}
+#vlb video{width:100vw;height:100vh;height:100dvh;object-fit:contain;background:#000}
+#vlb .vx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(35,34,36,.8);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2;padding:0}
+body.vlbon{overflow:hidden}
+@media(max-width:640px){.eyebrow,.newtag,.vnum,.tag{font-size:12.5px!important}}
 html,body{width:100%;overscroll-behavior-x:none}body{touch-action:pan-y;position:relative}.vids{touch-action:pan-x pan-y}@media(min-width:641px){.cmpw{touch-action:pan-x pan-y}}
 .btn{white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
 html,body{overflow-x:hidden;max-width:100%}@supports(overflow:clip){html,body{overflow-x:clip}}
@@ -4360,7 +4368,7 @@ const VIDEOS = [
 ];
 function videoCard(v) {
   if (v.soon) return `<div class="vcard soon"><div class="vbox"><div class="vsoon">EM BREVE</div></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
-  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=4" alt="" loading="lazy"><span class="vnum">${v.n}/10</span><span class="vplay"></span></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
+  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=4" alt="" loading="lazy"><span class="vnum">${v.n}/10</span><span class="vplay"></span><button type="button" class="vexp" aria-label="Ampliar vídeo em tela cheia" title="Ampliar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
 }
 function vidsScroll(dir) { const el = document.getElementById('vids'); if (!el) return; const cs = [...el.querySelectorAll('.vcard')]; if (!cs.length) return; const R = el.getBoundingClientRect(), mid = R.left + R.width / 2; let k = 0, best = 1e9; cs.forEach((c, i) => { const q = c.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < best) { best = d; k = i; } }); k = Math.max(0, Math.min(cs.length - 1, k + dir)); const q = cs[k].getBoundingClientRect(); el.scrollTo({ left: el.scrollLeft + (q.left + q.width / 2 - mid), behavior: 'smooth' }); }
 function bindVideos() {
@@ -5602,6 +5610,18 @@ const R=el.getBoundingClientRect(),mid=R.left+R.width/2;let k=0,bd=1e9;cs.forEac
 cs.forEach((c,i)=>c.classList.toggle('cur',i===k));[...d.children].forEach((b,i)=>b.classList.toggle('on',i===k))}
 function arm(){const el=document.getElementById('vids');if(!el||el._dots)return;el._dots=1;el.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();setTimeout(upd,400)}
 arm();new MutationObserver(arm).observe(document.body,{childList:true,subtree:true})})();
+
+/* ampliar vídeo em tela cheia */
+(function(){let lb=null;
+function mk(){lb=document.createElement('div');lb.id='vlb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Vídeo ampliado');lb.innerHTML='<button type="button" class="vx" aria-label="Fechar">✕</button>';document.body.appendChild(lb);
+lb.querySelector('.vx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()})}
+function close(){if(!lb)return;const v=lb.querySelector('video');if(v){v.pause();v.remove()}lb.classList.remove('open');document.body.classList.remove('vlbon')}
+function open(box){if(!lb)mk();const f=box.dataset.f;let t=0;const inl=box.querySelector('video');if(inl){t=inl.currentTime||0;inl.pause()}
+const v=document.createElement('video');v.src='videos/'+f+'.mp4';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.poster='videos/'+f+'.jpg?v=4';
+v.addEventListener('loadedmetadata',()=>{if(t>0)try{v.currentTime=t}catch(e){}});lb.insertBefore(v,lb.firstChild);lb.classList.add('open');document.body.classList.add('vlbon');const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vexp');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(b.closest('.vbox'))},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.vexp');if(b&&(e.key==='Enter'||e.key===' ')){e.stopPropagation()}},true)})();
 </script>
   </body>
 </html>
