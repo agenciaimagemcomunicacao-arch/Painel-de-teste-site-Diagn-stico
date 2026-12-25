@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
+<meta name="build" content="20261225191843">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -5622,6 +5623,11 @@ v.addEventListener('loadedmetadata',()=>{if(t>0)try{v.currentTime=t}catch(e){}})
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vexp');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(b.closest('.vbox'))},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.vexp');if(b&&(e.key==='Enter'||e.key===' ')){e.stopPropagation()}},true)})();
+
+/* auto-atualização: se existir versão mais nova no servidor, recarrega uma vez com endereço novo (fura o cache do navegador) */
+(function(){try{if(location.protocol==='file:')return;const mine=(document.querySelector('meta[name=build]')||{}).content;if(!mine)return;
+const u=new URL(location.href);u.searchParams.delete('b');u.hash='';
+fetch(u.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name="build" content="(\d+)"/);if(m&&m[1]>mine){const n=new URL(location.href);n.searchParams.set('b',m[1]);location.replace(n.toString())}}).catch(()=>{})}catch(e){}})();
 </script>
   </body>
 </html>
