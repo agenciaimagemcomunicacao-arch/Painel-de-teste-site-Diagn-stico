@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261225225510">
+<meta name="build" content="20261225225812">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -4363,15 +4363,15 @@ const VIDEOS = [
   {n:'03', f:'03-antes-de-dizer-quem-voce-e', t:'Antes de dizer quem você é', d:'0:36 · Diagnóstico de Perfil'},
   {n:'04', f:'04-leia-o-seu-perfil', t:'Leia o seu perfil', d:'0:39 · Diagnóstico de Perfil'},
   {n:'05', f:'05-comece-janeiro-planejado', t:'Comece janeiro com o mês planejado', d:'0:34 · Diagnóstico de Perfil'},
-  {n:'08', f:'08-destaque-nao-e-vitrine', t:'Destaque não é vitrine', d:'0:38 · Diagnóstico de Perfil'},
-  {n:'09', f:'09-sua-legenda-diz-o-proximo-passo', t:'Sua legenda diz o próximo passo', d:'0:45 · Diagnóstico de Perfil'},
-  {n:'10', f:'10-leia-o-seu-perfil-em-1-minuto', t:'Leia o seu perfil em 1 minuto', d:'0:39 · Diagnóstico de Perfil'},
-  {n:'11', f:'11-antes-de-te-chamar-o-cliente-ja-procurou', t:'Antes de te chamar, o cliente já procurou', d:'0:42 · Diagnóstico de Perfil'},
-  {n:'12', f:'12-por-dentro-do-pdf', t:'Por dentro do PDF', d:'0:34 · Diagnóstico de Perfil'}
+  {n:'06', f:'06-destaque-nao-e-vitrine', t:'Destaque não é vitrine', d:'0:38 · Diagnóstico de Perfil'},
+  {n:'07', f:'07-sua-legenda-diz-o-proximo-passo', t:'Sua legenda diz o próximo passo', d:'0:45 · Diagnóstico de Perfil'},
+  {n:'08', f:'08-leia-o-seu-perfil-em-1-minuto', t:'Leia o seu perfil em 1 minuto', d:'0:39 · Diagnóstico de Perfil'},
+  {n:'09', f:'09-antes-de-te-chamar-o-cliente-ja-procurou', t:'Antes de te chamar, o cliente já procurou', d:'0:42 · Diagnóstico de Perfil'},
+  {n:'10', f:'10-por-dentro-do-pdf', t:'Por dentro do PDF', d:'0:34 · Diagnóstico de Perfil'}
 ];
 function videoCard(v, i) {
   if (v.soon) return `<div class="vcard soon"><div class="vbox"><div class="vsoon">EM BREVE</div></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
-  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=5" alt="" loading="lazy"><span class="vnum">${String(i+1).padStart(2,"0")}/10</span><span class="vplay"></span><button type="button" class="vexp" aria-label="Ampliar vídeo em tela cheia" title="Ampliar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
+  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=6" alt="" loading="lazy"><span class="vnum">${String(i+1).padStart(2,"0")}/10</span><span class="vplay"></span><button type="button" class="vexp" aria-label="Ampliar vídeo em tela cheia" title="Ampliar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
 }
 function vidsScroll(dir) { const el = document.getElementById('vids'); if (!el) return; const cs = [...el.querySelectorAll('.vcard')]; if (!cs.length) return; const R = el.getBoundingClientRect(), mid = R.left + R.width / 2; let k = 0, best = 1e9; cs.forEach((c, i) => { const q = c.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < best) { best = d; k = i; } }); k = Math.max(0, Math.min(cs.length - 1, k + dir)); const q = cs[k].getBoundingClientRect(); el.scrollTo({ left: el.scrollLeft + (q.left + q.width / 2 - mid), behavior: 'smooth' }); }
 function bindVideos() {
@@ -4381,7 +4381,7 @@ function bindVideos() {
       document.querySelectorAll('#vids video').forEach((x) => { x.pause(); x.closest('.vbox').classList.remove('on'); x.remove(); });
       const v = document.createElement('video');
       v.src = 'videos/' + b.dataset.f + '.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
-      v.poster = 'videos/' + b.dataset.f + '.jpg?v=5';
+      v.poster = 'videos/' + b.dataset.f + '.jpg?v=6';
       b.appendChild(v); b.classList.add('on');
     };
     b.addEventListener('click', (e) => { if (!b.classList.contains('on')) { e.preventDefault(); play(); } });
@@ -5616,14 +5616,14 @@ arm();new MutationObserver(arm).observe(document.body,{childList:true,subtree:tr
 
 /* ampliar vídeo em tela cheia */
 /* vídeos com elementos gráficos na borda: aguardam versão para celular (sem corte lateral) */
-const NEEDS_CEL=new Set(['01']);const HAS_CEL=new Set(['05','08']);
+const NEEDS_CEL=new Set(['01']);const HAS_CEL=new Set(['05','06']);
 (function(){let lb=null;
 function mk(){lb=document.createElement('div');lb.id='vlb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Vídeo ampliado');lb.innerHTML='<canvas class="vbgc" width="36" height="64"></canvas><button type="button" class="vx" aria-label="Fechar">✕</button>';document.body.appendChild(lb);
 lb.querySelector('.vx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()})}
 let tm=null;function paint(){const v=lb&&lb.querySelector('video'),c=lb&&lb.querySelector('.vbgc');if(!v||!c||v.readyState<2||getComputedStyle(c).display==='none')return;try{c.getContext('2d').drawImage(v,0,0,c.width,c.height)}catch(e){}}
 function close(){clearInterval(tm);if(!lb)return;const v=lb.querySelector('video');if(v){v.pause();v.remove()}lb.classList.remove('open');document.body.classList.remove('vlbon')}
 function open(box){if(!lb)mk();const f=box.dataset.f;let t=0;const inl=box.querySelector('video');if(inl){t=inl.currentTime||0;inl.pause()}
-const v=document.createElement('video');const pre=f.slice(0,2),pt=window.matchMedia&&matchMedia('(max-aspect-ratio:3/4)').matches;v.src='videos/'+f+((pt&&HAS_CEL.has(pre))?'-cel':'')+'.mp4';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.poster='videos/'+f+'.jpg?v=5';
+const v=document.createElement('video');const pre=f.slice(0,2),pt=window.matchMedia&&matchMedia('(max-aspect-ratio:3/4)').matches;v.src='videos/'+f+((pt&&HAS_CEL.has(pre))?'-cel':'')+'.mp4';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.poster='videos/'+f+'.jpg?v=6';
 v.addEventListener('loadedmetadata',()=>{if(t>0)try{v.currentTime=t}catch(e){}});lb.insertBefore(v,lb.querySelector('.vx'));['loadeddata','seeked','play','pause','timeupdate'].forEach(ev=>v.addEventListener(ev,paint));clearInterval(tm);tm=setInterval(paint,120);lb.classList.toggle('cov',!NEEDS_CEL.has(pre));lb.classList.add('open');document.body.classList.add('vlbon');const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vexp');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(b.closest('.vbox'))},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
