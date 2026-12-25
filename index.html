@@ -2243,6 +2243,24 @@ header.site.sc {
 .door-soon{opacity:.78;border-style:dashed}
 .pk4 .door b{font-size:17px}
 .dslogo{display:inline-flex;align-items:center;gap:10px;color:#F4F0EA;font-family:Outfit,sans-serif}.dslogo .dst{font-size:16px;font-weight:500;letter-spacing:2.5px;white-space:nowrap}.dslogo .dst b{color:#D9A679;font-weight:600}@media(max-width:480px){.dslogo .dst{font-size:13px;letter-spacing:1.8px}}
+
+header.site nav .cta{padding:11px 20px;font-size:.98rem;box-shadow:0 0 0 0 rgba(217,166,121,.6);animation:ctapulse 2.6s ease-out infinite}
+@keyframes ctapulse{0%{box-shadow:0 0 0 0 rgba(217,166,121,.55)}70%{box-shadow:0 0 0 12px rgba(217,166,121,0)}100%{box-shadow:0 0 0 0 rgba(217,166,121,0)}}
+.herocta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:6px 0 26px}
+.herobtn{font-size:1.1rem;padding:16px 30px;border-radius:999px;background:var(--acc);color:#232224;font-weight:600;text-decoration:none;display:inline-block;box-shadow:0 10px 28px rgba(217,166,121,.28)}
+.herobtn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.herolink{color:#F4F0EA;text-decoration:underline;text-underline-offset:4px;font-size:1rem;opacity:.9}
+.ctabar{display:none}
+@media(max-width:720px){
+ [data-view='home'] .ctabar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(35,34,36,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(217,166,121,.35);transform:translateY(110%);transition:transform .25s}
+ [data-view='home'] .ctabar.show{transform:none}
+ .ctabar span{color:#F4F0EA;font-size:.82rem;line-height:1.25}
+ .ctabar span b{display:block;color:#D9A679;font-size:.9rem}
+ .ctabar a{background:#D9A679;color:#232224;font-weight:600;border-radius:999px;padding:12px 20px;text-decoration:none;white-space:nowrap;font-size:.95rem}
+ [data-view='home'] .wa-float.up,[data-view='home'] .fab.up{bottom:84px}
+ .herobtn{width:100%;text-align:center;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){header.site nav .cta{animation:none}}
 </style>
   </head>
   <body>
@@ -2350,6 +2368,8 @@ header.site.sc {
 
     <aside class="tp" id="tp" aria-label="Painel de testes" aria-hidden="true"></aside>
     <button class="fab" onclick="tpToggle()">Painel de testes</button>
+    <div class="ctabar" id="ctabar"><span><b>DiagnosticScan</b>a partir de 4x R$ 24,90</span><a href="#autoridade" onclick="goAnchor('autoridade');return false">Quero meu diagnóstico</a></div>
+    <script>(function(){var b=document.getElementById("ctabar");function chk(){try{var w=document.getElementById("wa-float"),f=document.querySelector(".fab");var home=document.body.getAttribute("data-view")==="home";var h=document.querySelector(".hero");var show=false;if(home&&h&&h.getBoundingClientRect().bottom<0){show=true;["arquetipo","autoridade","google"].forEach(function(id){var e=document.getElementById(id);if(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>innerHeight*.3)show=false}})}b.classList.toggle("show",show);if(w)w.classList.toggle("up",show);if(f)f.classList.toggle("up",show)}catch(e){}}addEventListener("scroll",chk,{passive:true});addEventListener("resize",chk);setInterval(chk,600)})()</script>
     <a class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
     <script>(function(){function u(){try{var h=waUrl("");["r-wa","wa-float"].forEach(function(i){var e=document.getElementById(i);if(e)e.href=h})}catch(e){}}window.addEventListener("load",u);setTimeout(u,300);})();</script>
 
@@ -4330,7 +4350,7 @@ const VIDEOS = [
 ];
 function videoCard(v) {
   if (v.soon) return `<div class="vcard soon"><div class="vbox"><div class="vsoon">EM BREVE</div></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
-  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg" alt="" loading="lazy"><span class="vnum">${v.n}/10</span><span class="vplay"></span></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
+  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=2" alt="" loading="lazy"><span class="vnum">${v.n}/10</span><span class="vplay"></span></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
 }
 function vidsScroll(dir) { const el = document.getElementById('vids'); if (el) el.scrollBy({ left: dir * 260, behavior: 'smooth' }); }
 function bindVideos() {
@@ -4340,7 +4360,7 @@ function bindVideos() {
       document.querySelectorAll('#vids video').forEach((x) => { x.pause(); x.closest('.vbox').classList.remove('on'); x.remove(); });
       const v = document.createElement('video');
       v.src = 'videos/' + b.dataset.f + '.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
-      v.poster = 'videos/' + b.dataset.f + '.jpg';
+      v.poster = 'videos/' + b.dataset.f + '.jpg?v=2';
       b.appendChild(v); b.classList.add('on');
     };
     b.addEventListener('click', (e) => { if (!b.classList.contains('on')) { e.preventDefault(); play(); } });
@@ -4355,6 +4375,7 @@ function vHome() {
     <div class="eyebrow">Diagnósticos · Imagem Comunicação</div>
     <h1>O que as pessoas <em>enxergam</em><br>quando chegam até a sua marca?</h1>
     <p class="lead">Escolha por onde começar: o que a marca quer transmitir, os dois lados juntos num só relatório, ou como você aparece no Google.</p>
+    <div class="herocta"><a class="btn herobtn" href="#autoridade" onclick="goAnchor('autoridade');return false">Quero meu diagnóstico<span aria-hidden="true"> →</span></a><a class="herolink" href="#como" onclick="goAnchor('como');return false">Ver como funciona</a></div>
     <div class="doors pk4 pk3">
       <a class="door" href="#arquetipo" onclick="goAnchor('arquetipo');return false"><span class="newtag">NOVO</span><small>Diagnóstico de Arquétipo</small><b>O que a sua marca quer transmitir</b><span class="dp">4x de ${brl(parc4(c.arqExpress))}</span><i>Ver o plano →</i></a>
       <a class="door door-hl" href="#autoridade" onclick="goAnchor('autoridade');return false"><span class="newtag">NOVO</span><small>Diagnóstico de Autoridade</small><b>Arquétipo + Perfil num relatório único</b><span class="dp">4x de ${brl(parc4(c.autoridade))}</span><i>Ver o plano →</i></a>
