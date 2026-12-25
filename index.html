@@ -1010,11 +1010,12 @@ tr.click:hover {
 .vcap{padding:14px 14px 16px}
 .vcap b{display:block;color:#fff;font-size:15px;line-height:1.3}
 .vcap span{display:block;color:var(--t4);font-size:12.5px;margin-top:4px}
-@media(max-width:640px){.vids{padding-left:calc((100% - min(300px,80vw))/2);padding-right:calc((100% - min(300px,80vw))/2);scroll-snap-type:x mandatory;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.vcard{flex:0 0 min(300px,80vw);scroll-snap-align:center;scroll-snap-stop:always}.vids::-webkit-scrollbar{display:none}}
+@media(max-width:640px){.vids{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc((100vw - min(300px,80vw))/2);padding-right:calc((100vw - min(300px,80vw))/2);scroll-snap-type:x mandatory;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.vcard{flex:0 0 min(300px,80vw);scroll-snap-align:center;scroll-snap-stop:always;transition:opacity .25s,transform .25s}.vcard:not(.cur){opacity:.55;transform:scale(.96)}.vids::-webkit-scrollbar{display:none}.vnav{justify-content:center}}
 .vcard.soon .vbox{background:repeating-linear-gradient(135deg,var(--g7),var(--g7) 10px,var(--g8) 10px,var(--g8) 20px);cursor:default}
 .vcard.soon .vplay{display:none}
 .vsoon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--acc);font:600 12px 'Poppins',sans-serif;letter-spacing:.14em}
-.vnav{display:flex;gap:10px;margin-top:4px}
+.vnav{display:flex;gap:10px;margin-top:4px;align-items:center}
+.vdots{display:flex;justify-content:center;gap:9px;margin:6px 0 14px}.vdots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--g6);cursor:pointer;transition:all .2s}.vdots button.on{width:26px;border-radius:6px;background:var(--acc)}
 
 
 /* ===== Comparativo e garantia ===== */
@@ -4425,6 +4426,7 @@ function vHome() {
     <div class="eyebrow">Em vídeo</div><h2 style="color:#fff">O que a gente olha no seu perfil,<br><em>em menos de 1 minuto</em></h2>
     <p style="max-width:660px;color:var(--t3)">Uma série curta, um tema por vídeo. Toque para assistir.</p>
     <div class="vids" id="vids">${VIDEOS.map(videoCard).join('')}</div>
+    <div class="vdots" id="vdots" aria-label="Escolher vídeo"></div>
     <div class="vnav"><button class="btn lt" type="button" onclick="vidsScroll(-1)" aria-label="Anterior">←</button><button class="btn lt" type="button" onclick="vidsScroll(1)" aria-label="Próximo">→</button></div>
   </div></section>
 
@@ -5591,6 +5593,14 @@ if(best&&bd>2){busy=true;el.scrollTo({left:el.scrollLeft+dl,behavior:'smooth'});
 function arm(){const el=document.getElementById('vids');if(!el||el._cen)return;el._cen=1;
 el.addEventListener('scroll',()=>{if(busy)return;clearTimeout(t);t=setTimeout(centre,110)},{passive:true});
 el.addEventListener('touchend',()=>{clearTimeout(t);t=setTimeout(centre,160)},{passive:true})}
+arm();new MutationObserver(arm).observe(document.body,{childList:true,subtree:true})})();
+
+/* pontinhos de posição + vídeo atual */
+(function(){function upd(){const el=document.getElementById('vids'),d=document.getElementById('vdots');if(!el||!d)return;const cs=[...el.querySelectorAll('.vcard')];if(!cs.length)return;
+if(d.children.length!==cs.length){d.innerHTML=cs.map((c,i)=>'<button type="button" aria-label="Vídeo '+(i+1)+'" data-i="'+i+'"></button>').join('');[...d.children].forEach(b=>b.onclick=()=>{const q=cs[+b.dataset.i].getBoundingClientRect(),R=el.getBoundingClientRect();el.scrollTo({left:el.scrollLeft+(q.left+q.width/2-(R.left+R.width/2)),behavior:'smooth'})})}
+const R=el.getBoundingClientRect(),mid=R.left+R.width/2;let k=0,bd=1e9;cs.forEach((c,i)=>{const q=c.getBoundingClientRect(),x=Math.abs(q.left+q.width/2-mid);if(x<bd){bd=x;k=i}});
+cs.forEach((c,i)=>c.classList.toggle('cur',i===k));[...d.children].forEach((b,i)=>b.classList.toggle('on',i===k))}
+function arm(){const el=document.getElementById('vids');if(!el||el._dots)return;el._dots=1;el.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();setTimeout(upd,400)}
 arm();new MutationObserver(arm).observe(document.body,{childList:true,subtree:true})})();
 </script>
   </body>
