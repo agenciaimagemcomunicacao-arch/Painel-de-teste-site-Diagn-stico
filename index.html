@@ -11,7 +11,9 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
       rel="stylesheet"
     />
-    <style>html,body{overflow-x:hidden;max-width:100%}@supports(overflow:clip){html,body{overflow-x:clip}}
+    <style>html,body{width:100%;overscroll-behavior-x:none}body{touch-action:pan-y;position:relative}.vids,.cmpw,.track{touch-action:pan-x pan-y}
+.btn{white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
+html,body{overflow-x:hidden;max-width:100%}@supports(overflow:clip){html,body{overflow-x:clip}}
 :root {
   --g9: #232224;
   --g8: #2c2b2d;
@@ -4354,7 +4356,7 @@ const VIDEOS = [
 ];
 function videoCard(v) {
   if (v.soon) return `<div class="vcard soon"><div class="vbox"><div class="vsoon">EM BREVE</div></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
-  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=3" alt="" loading="lazy"><span class="vnum">${v.n}/10</span><span class="vplay"></span></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
+  return `<div class="vcard"><div class="vbox" data-f="${v.f}" role="button" tabindex="0" aria-label="Assistir: ${v.t}"><img src="videos/${v.f}.jpg?v=4" alt="" loading="lazy"><span class="vnum">${v.n}/10</span><span class="vplay"></span></div><div class="vcap"><b>${v.t}</b><span>${v.d}</span></div></div>`;
 }
 function vidsScroll(dir) { const el = document.getElementById('vids'); if (el) el.scrollBy({ left: dir * 260, behavior: 'smooth' }); }
 function bindVideos() {
@@ -4364,7 +4366,7 @@ function bindVideos() {
       document.querySelectorAll('#vids video').forEach((x) => { x.pause(); x.closest('.vbox').classList.remove('on'); x.remove(); });
       const v = document.createElement('video');
       v.src = 'videos/' + b.dataset.f + '.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
-      v.poster = 'videos/' + b.dataset.f + '.jpg?v=3';
+      v.poster = 'videos/' + b.dataset.f + '.jpg?v=4';
       b.appendChild(v); b.classList.add('on');
     };
     b.addEventListener('click', (e) => { if (!b.classList.contains('on')) { e.preventDefault(); play(); } });
