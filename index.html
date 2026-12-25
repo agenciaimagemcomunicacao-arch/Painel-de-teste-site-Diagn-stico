@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261225192857">
+<meta name="build" content="20261225224536">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -4398,9 +4398,9 @@ function vHome() {
     <p class="lead">Escolha por onde começar: o que a marca quer transmitir, os dois lados juntos num só relatório, ou como você aparece no Google.</p>
     <div class="herocta"><a class="btn herobtn" href="#autoridade" onclick="goAnchor('autoridade');return false">Quero meu diagnóstico<span aria-hidden="true"> →</span></a><a class="herolink" href="#como" onclick="goAnchor('como');return false">Ver como funciona</a></div>
     <div class="doors pk4 pk3">
-      <a class="door" href="#arquetipo" onclick="goAnchor('arquetipo');return false"><span class="newtag">NOVO</span><small>Diagnóstico de Arquétipo</small><b>O que a sua marca quer transmitir</b><span class="dp">4x de ${brl(parc4(c.arqExpress))}</span><i>Ver o plano →</i></a>
-      <a class="door door-hl" href="#autoridade" onclick="goAnchor('autoridade');return false"><span class="newtag">NOVO</span><small>Diagnóstico de Autoridade</small><b>Arquétipo + Perfil num relatório único</b><span class="dp">4x de ${brl(parc4(c.autoridade))}</span><i>Ver o plano →</i></a>
-      <a class="door" href="#google" onclick="goAnchor('google');return false"><span class="newtag">NOVO</span><small>Diagnóstico Google</small><b>Como você aparece quando procuram por você</b><span class="dp">4x de ${brl(parc4(c.google))}</span><i>Ver o plano →</i></a>
+      <a class="door" href="#arquetipo" onclick="goAnchor('arquetipo');return false"><small>Diagnóstico de Arquétipo</small><b>O que a sua marca quer transmitir</b><span class="dp">4x de ${brl(parc4(c.arqExpress))}</span><i>Ver o plano →</i></a>
+      <a class="door door-hl" href="#autoridade" onclick="goAnchor('autoridade');return false"><small>Diagnóstico de Autoridade</small><b>Arquétipo + Perfil num relatório único</b><span class="dp">4x de ${brl(parc4(c.autoridade))}</span><i>Ver o plano →</i></a>
+      <a class="door" href="#google" onclick="goAnchor('google');return false"><small>Diagnóstico Google</small><b>Como você aparece quando procuram por você</b><span class="dp">4x de ${brl(parc4(c.google))}</span><i>Ver o plano →</i></a>
     </div>
     <form class="handle" id="hform" autocomplete="off"><span>@</span><input id="hin" placeholder="digite o @ do Instagram (Arquétipo e Autoridade)" aria-label="Seu perfil do Instagram" value="${esc(S.handle)}"><button class="btn" type="submit">Escolher meu diagnóstico</button></form>
     <div id="herr" class="small" style="color:#f0a79b;min-height:1.3em"></div>
@@ -4410,9 +4410,9 @@ function vHome() {
     <section class="bn"><div class="wrap">
     <div class="bnr" id="bn" role="region" aria-roledescription="carrossel" aria-label="Destaques do diagnóstico">
       <div class="stage">
-        <article class="bs b7 on"><div class="tx"><div class="eyebrow">Novo · Diagnóstico de Autoridade</div><h2>Quem você é e como você aparece, num <em>só</em> relatório.</h2><p>Perfil e Arquétipo juntos: um questionário, um pagamento e um plano de 4 semanas. A partir de 4x de ${brl(parc4(c.autoridade))}, ou ${brl(aVista(c.autoridade))} à vista no PIX.</p><div class="btns"><button class="btn" onclick="goAnchor('autoridade')">Ver o Diagnóstico de Autoridade</button></div></div>
+        <article class="bs b7 on"><div class="tx"><div class="eyebrow">Diagnóstico de Autoridade</div><h2>Quem você é e como você aparece, num <em>só</em> relatório.</h2><p>Perfil e Arquétipo juntos: um questionário, um pagamento e um plano de 4 semanas. A partir de 4x de ${brl(parc4(c.autoridade))}, ou ${brl(aVista(c.autoridade))} à vista no PIX.</p><div class="btns"><button class="btn" onclick="goAnchor('autoridade')">Ver o Diagnóstico de Autoridade</button></div></div>
           <div class="vis"><div class="cmpmini"><div class="cmpleg"><span><i style="background:var(--acc)"></i>Arquétipo</span><span><i style="background:#8d8689"></i>Perfil</span></div>${[['Marca', 100, 80], ['Visual', 70, 90], ['Conteúdo', 85, 60], ['Plano', 100, 100]].map(([n, a, b], k) => `<div class="mr"><b>${n}</b><div><i style="width:${a}%;background:var(--acc);animation-delay:${0.3 + k * 0.12}s"></i><i style="width:${b}%;background:#8d8689;animation-delay:${0.4 + k * 0.12}s"></i></div></div>`).join('')}</div></div></article>
-        <article class="bs b6"><div class="tx"><div class="eyebrow">Novo · Diagnóstico de Arquétipo</div><h2>Você sabe o que quer <em>transmitir</em>. O seu perfil diz o mesmo?</h2><p>Responda ao questionário da Imagem e confrontamos o que você quer transmitir com o que o seu perfil realmente mostra.</p><div class="btns"><button class="btn" onclick="goAnchor('arquetipo')">Conhecer o Arquétipo</button></div></div>
+        <article class="bs b6"><div class="tx"><div class="eyebrow">Diagnóstico de Arquétipo</div><h2>Você sabe o que quer <em>transmitir</em>. O seu perfil diz o mesmo?</h2><p>Responda ao questionário da Imagem e confrontamos o que você quer transmitir com o que o seu perfil realmente mostra.</p><div class="btns"><button class="btn" onclick="goAnchor('arquetipo')">Conhecer o Arquétipo</button></div></div>
           <div class="vis"><div class="cmpmini"><div class="cmpleg"><span><i style="background:var(--acc)"></i>Pretendido</span><span><i style="background:#8d8689"></i>Percebido</span></div>${[['Cuidador', 100, 64], ['Governante', 78, 92], ['Sábio', 55, 40], ['Criador', 18, 60]].map(([n, a, b], k) => `<div class="mr"><b>${n}</b><div><i style="width:${a}%;background:var(--acc);animation-delay:${0.3 + k * 0.12}s"></i><i style="width:${b}%;background:#8d8689;animation-delay:${0.4 + k * 0.12}s"></i></div></div>`).join('')}</div></div></article>
         <article class="bs b1"><div class="tx"><div class="eyebrow">Primeira impressão</div><h2>Em 5 segundos, seu cliente já <em>decidiu</em> se confia em você.</h2><p>A bio, a foto e o grid contam a sua história antes de qualquer conversa. Veja o que o seu perfil comunica hoje.</p><div class="btns"><button class="btn" onclick="goAnchor('autoridade')">Ver o Diagnóstico de Autoridade</button></div></div>
           <div class="vis"><div class="pf"><span class="badge">5s</span><div class="top"><span class="a"></span><div style="flex:1"><u class="m"></u><u class="s"></u></div></div><u class="m" style="margin-top:14px"></u><div class="grid3"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></article>
@@ -4442,7 +4442,7 @@ function vHome() {
   </div></section>
 
   <section class="s" id="arquetipo" style="background:var(--g8);color:var(--t2)"><div class="wrap">
-    <div class="eyebrow">Novo · Diagnóstico de Arquétipo</div><h2 style="color:#fff">Você sabe o que quer transmitir.<br>O seu perfil <em>diz o mesmo</em>?</h2>
+    <div class="eyebrow">Diagnóstico de Arquétipo</div><h2 style="color:#fff">Você sabe o que quer transmitir.<br>O seu perfil <em>diz o mesmo</em>?</h2>
     <p style="max-width:680px;color:var(--t3)">Você responde ao questionário da Imagem <b>antes</b> da análise, com as suas próprias palavras. Depois lemos o seu perfil público e <b>confrontamos</b> o que você quer transmitir com o que o perfil realmente mostra, arquétipo por arquétipo.</p>
     <div class="grid g3" style="margin:26px 0 34px">
       <div class="card reveal" style="background:var(--g7);border-color:var(--g6);color:var(--t2)"><div class="num">1</div><h3 style="color:#fff">Você responde</h3><p style="color:var(--t3);margin:0">15 perguntas abertas e 10 escolhas rápidas de palavras. Cerca de 10 minutos.</p></div>
@@ -4467,7 +4467,7 @@ function vHome() {
 
 
   <section class="s" id="autoridade"><div class="wrap">
-    <div class="eyebrow">Novo · Diagnóstico de Autoridade</div><h2>Quem você é + como você aparece<br><em>= autoridade</em></h2>
+    <div class="eyebrow">Diagnóstico de Autoridade</div><h2>Quem você é + como você aparece<br><em>= autoridade</em></h2>
     <p style="max-width:700px">Autoridade nasce quando o que a marca quer transmitir e o que o perfil mostra dizem a mesma coisa. Aqui juntamos o <b>Diagnóstico de Perfil Completo</b> e o <b>Arquétipo, com a aplicação estratégica,</b> num <b>relatório único</b>: um @, um questionário, um pagamento e um só plano de 4 semanas.</p>
     <div class="cmpw reveal"><table class="cmp"><thead><tr><th>O que você recebe</th><th><span class="lg">Diagnóstico de </span>Arquétipo<small>4x de <span style="white-space:nowrap">${brl(parc4(c.arqExpress))}</span></small></th><th class="rec"><span class="lg">Diagnóstico de </span>Autoridade<small><span class="lg">RECOMENDADO · </span>4x de <span style="white-space:nowrap">${brl(parc4(c.autoridade))}</span></small></th></tr></thead><tbody>
       <tr><td>Seu arquétipo principal e o toque secundário</td><td class="y">✓</td><td class="y rec">✓</td></tr>
@@ -4489,9 +4489,9 @@ function vHome() {
   </div></section>
 
   <section class="s" id="google" style="background:var(--t2)"><div class="wrap">
-    <div class="eyebrow">Novo · Diagnóstico Google</div><h2>O que aparece quando procuram por você no Google</h2>
+    <div class="eyebrow">Diagnóstico Google</div><h2>O que aparece quando procuram por você no Google</h2>
     <p class="muted" style="max-width:660px">Lemos a sua ficha do Google, as avaliações, o site e o domínio, comparamos com as boas práticas do próprio Google e mostramos como você está frente aos negócios do seu setor na cidade.</p>
-    <div class="plans" style="margin-top:34px;grid-template-columns:minmax(0,600px)"><div class="plan hl reveal"><span class="tag">NOVO</span><div class="eyebrow" style="margin:0;color:var(--acc)">Presença no Google</div><h3>Diagnóstico Google</h3>
+    <div class="plans" style="margin-top:34px;grid-template-columns:minmax(0,600px)"><div class="plan hl reveal"><div class="eyebrow" style="margin:0;color:var(--acc)">Presença no Google</div><h3>Diagnóstico Google</h3>
       <div class="price">${precoHTML(c.google)}</div>
       <ul><li>Nota de 0 a 100 em cinco dimensões</li><li>Ficha do Google frente às regras e boas práticas do Google</li><li>Avaliações: temas, respostas do dono e as palavras dos clientes</li><li>Site: velocidade no celular, HTTPS, título e contato</li><li>Domínio e e-mail profissional</li><li>Panorama do seu setor na cidade</li></ul>
       <button class="btn" onclick="chooseGoogle()">Quero o Diagnóstico Google</button></div></div>
