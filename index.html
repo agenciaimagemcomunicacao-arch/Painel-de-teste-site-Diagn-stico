@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261226003055">
+<meta name="build" content="20261227010000">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -2306,6 +2306,24 @@ header.site nav .cta{padding:11px 20px;font-size:.98rem;box-shadow:0 0 0 0 rgba(
 
 
 html:not(.teste) .fab,html:not(.teste) .tp,html:not(.teste) .tpv,html:not(.teste) [data-test]{display:none!important}
+
+/* ---- vídeo principal de divulgação (3 idiomas) ---- */
+.dv{margin:26px 0 38px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px;align-items:center}
+.dv .dvbox{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#232224;border:1px solid var(--g6);cursor:pointer}
+.dv .dvbox img,.dv .dvbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dv .dvbox .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.dv .dvtx h3{color:#fff;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 10px}
+.dv .dvtx p{color:var(--t3);margin:0 0 18px;max-width:420px}
+.dvlang{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--g6);border-radius:999px;background:var(--g7)}
+.dvlang button{appearance:none;border:0;background:transparent;color:var(--t3);font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.dvlang button[aria-pressed=true]{background:#D9A679;color:#232224;font-weight:600}
+.dvlang button:focus-visible{outline:2px solid #D9A679;outline-offset:2px}
+.dv small{display:block;margin-top:12px;color:var(--t3);font-size:12px;opacity:.8}
+@media(max-aspect-ratio:3/4),(max-width:760px){
+ .dv{grid-template-columns:1fr;gap:18px;justify-items:center;text-align:center}
+ .dv .dvbox{aspect-ratio:9/16;width:min(340px,86vw)}
+ .dv .dvtx p{margin-left:auto;margin-right:auto}
+}
 </style>
   </head>
   <body>
@@ -4461,6 +4479,15 @@ function vHome() {
   <section class="s" id="videos" style="background:var(--g8);color:var(--t2);padding-bottom:30px"><div class="wrap">
     <div class="eyebrow">Em vídeo</div><h2 style="color:#fff">O que a gente olha no seu perfil,<br><em>em menos de 1 minuto</em></h2>
     <p style="max-width:660px;color:var(--t3)">Uma série curta, um tema por vídeo. Toque para assistir.</p>
+    <div class="dv" id="dv">
+      <div class="dvbox" id="dvbox" role="button" tabindex="0" aria-label="Assistir ao vídeo do DiagnosticScan"><img id="dvimg" alt=""><span class="vplay"></span></div>
+      <div class="dvtx">
+        <h3 id="dvh">DiagnosticScan em 1 minuto</h3>
+        <p id="dvp">Leia com método o que já é público no seu perfil: Google, Arquétipo e Autoridade.</p>
+        <div class="dvlang" role="group" aria-label="Idioma do vídeo"><button type="button" data-l="pt" aria-pressed="true">Português</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="es" aria-pressed="false">Español</button></div>
+        <small id="dvs">Telas ilustrativas, de um perfil fictício.</small>
+      </div>
+    </div>
     <div class="vids" id="vids">${VIDEOS.map((v,i)=>videoCard(v,i)).join('')}</div>
     <div class="vdots" id="vdots" aria-label="Escolher vídeo"></div>
     <div class="vnav"><button class="btn lt" type="button" onclick="vidsScroll(-1)" aria-label="Anterior">←</button><button class="btn lt" type="button" onclick="vidsScroll(1)" aria-label="Próximo">→</button></div>
@@ -5658,6 +5685,29 @@ document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.close
 (function(){try{if(location.protocol==='file:')return;const mine=(document.querySelector('meta[name=build]')||{}).content;if(!mine)return;
 const u=new URL(location.href);u.searchParams.delete('b');u.hash='';
 fetch(u.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name="build" content="(\d+)"/);if(m&&m[1]>mine){const n=new URL(location.href);n.searchParams.set('b',m[1]);location.replace(n.toString())}}).catch(()=>{})}catch(e){}})();
+
+/* vídeo principal de divulgação: PT / EN / ES, vertical no celular e horizontal no computador */
+(function(){
+const T={pt:['DiagnosticScan em 1 minuto','Leia com método o que já é público no seu perfil: Google, Arquétipo e Autoridade.','Telas ilustrativas, de um perfil fictício.','Assistir ao vídeo do DiagnosticScan'],
+en:['DiagnosticScan in 1 minute','Read with method what is already public about your profile: Google, Archetype and Authority.','Illustrative screens of a fictitious profile.','Watch the DiagnosticScan video'],
+es:['DiagnosticScan en 1 minuto','Lee con método lo que ya es público en tu perfil: Google, Arquetipo y Autoridad.','Pantallas ilustrativas de un perfil ficticio.','Ver el video de DiagnosticScan']};
+let L='pt';try{const q=(navigator.language||'pt').slice(0,2).toLowerCase();if(T[q])L=q;const sv=localStorage.getItem('dvlang');if(T[sv])L=sv}catch(e){}
+const vert=()=>window.matchMedia&&matchMedia('(max-aspect-ratio:3/4),(max-width:760px)').matches;
+const base=()=>'videos/divulgacao_'+L+'_'+(vert()?'v':'h');
+function paint(){const box=document.getElementById('dvbox');if(!box)return;
+ const v=box.querySelector('video');if(v){v.pause();v.remove();box.classList.remove('on')}
+ const i=document.getElementById('dvimg');i.style.display='';i.src=base()+'.jpg?v=1';
+ const t=T[L];document.getElementById('dvh').textContent=t[0];document.getElementById('dvp').textContent=t[1];document.getElementById('dvs').textContent=t[2];box.setAttribute('aria-label',t[3]);
+ document.querySelectorAll('.dvlang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L?'true':'false'))}
+function play(){const box=document.getElementById('dvbox');if(!box||box.querySelector('video'))return;
+ const v=document.createElement('video');v.src=base()+'.mp4';v.poster=base()+'.jpg?v=1';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.lang=L;
+ document.getElementById('dvimg').style.display='none';box.appendChild(v);box.classList.add('on');const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dvlang button');if(b){L=b.dataset.l;try{localStorage.setItem('dvlang',L)}catch(x){}paint();return}
+ const bx=e.target.closest&&e.target.closest('#dvbox');if(bx&&!bx.querySelector('video'))play()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='dvbox'){e.preventDefault();play()}});
+function arm(){const box=document.getElementById('dvbox');if(!box||box._dv)return;box._dv=1;paint()}
+arm();new MutationObserver(arm).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('resize',()=>{const box=document.getElementById('dvbox');if(box&&!box.querySelector('video'))paint()})})();
 </script>
   </body>
 </html>
