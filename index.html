@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261227033000">
+<meta name="build" content="20261227040500">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -2326,7 +2326,9 @@ html:not(.teste) .fab,html:not(.teste) .tp,html:not(.teste) .tpv,html:not(.teste
  .dv .dvtx p{margin-left:auto;margin-right:auto}
 }
 
-@media(max-width:560px){header.site .cta{display:none}.lsw button{min-width:40px}}
+@media(max-width:1000px){header.site nav .hide-m{display:none}}
+@media(max-width:460px){header.site .dslogo .dst{display:none}}
+@media(max-width:560px){header.site .wrap{gap:6px;height:68px}header.site img{height:34px}header.site nav{gap:4px}header.site nav .lsw{margin:0;gap:2px}header.site nav .lsw button{min-width:32px;min-height:34px;padding:0 4px;font-size:11px}header.site nav a.cta{font-size:.74rem;padding:9px 11px;line-height:1.15;white-space:normal;max-width:104px;text-align:center}}
 /* ---- idiomas ---- */
 .dvlang{display:none!important}
 .lsw{display:inline-flex;gap:3px;align-items:center;margin:0 4px}
@@ -5742,6 +5744,7 @@ const IDX={en:1,es:2};
 const LS='dslang';
 let LANG='pt',SAVED=false;
 try{const s=localStorage.getItem(LS);if(s==='pt'||IDX[s]){LANG=s;SAVED=true}}catch(e){}
+if(!SAVED){try{const q=(navigator.language||'pt').slice(0,2).toLowerCase();if(IDX[q])LANG=q}catch(e){}}
 window.DSLANG=LANG;
 const INL=new Set(['EM','B','STRONG','I','U','BR','MARK','SMALL','SPAN','A','SUP']);
 const SKIP=new Set(['SCRIPT','STYLE','NOSCRIPT','PRE','CODE','TEXTAREA','INPUT','SELECT','SVG']);
@@ -5827,7 +5830,7 @@ const mo=new MutationObserver(recs=>{
   tm=requestAnimationFrame(()=>{busy=true;try{pend.forEach(n=>{if(n.isConnected){if(LANG!=='pt')walk(n);curPass(n)}})}finally{pend.clear();mo.takeRecords();busy=false}})});
 mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 function gate(){
-  if(SAVED)return;if(/[?&](gravar|teste)\b|#cliente/.test(location.href))return;
+  return;if(/[?&](gravar|teste)\b|#cliente/.test(location.href))return;
   let sug='pt';try{const q=(navigator.language||'pt').slice(0,2).toLowerCase();if(IDX[q])sug=q}catch(e){}
   const g=document.createElement('div');g.id='lgate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label','Idioma / Language / Idioma');
   g.innerHTML='<div class="lg-in"><svg class="lg-mark" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><path d="M26 18H48A32 32 0 0 1 48 82H26Z" fill="none" stroke="#F4F0EA" stroke-width="6" stroke-linejoin="round"/><path d="M38 36H62M38 50H70M38 64H56" stroke="#D9A679" stroke-width="5.5" stroke-linecap="round"/></svg><div class="lg-name">DIAGNOSTIC<b>SCAN</b></div><h2>Escolha o idioma</h2><p>Choose your language · Elige tu idioma</p><div class="lg-b"><button type="button" data-l="pt">Português<small>PT</small></button><button type="button" data-l="en">English<small>EN</small></button><button type="button" data-l="es">Español<small>ES</small></button></div></div>';
