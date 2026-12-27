@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261227031500">
+<meta name="build" content="20261227033000">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -5747,7 +5747,7 @@ const INL=new Set(['EM','B','STRONG','I','U','BR','MARK','SMALL','SPAN','A','SUP
 const SKIP=new Set(['SCRIPT','STYLE','NOSCRIPT','PRE','CODE','TEXTAREA','INPUT','SELECT','SVG']);
 const exact={t:new Map(),a:new Map()},pats={t:[],a:[]};
 const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
-const GR={r:'(R\\$ ?\\d[\\d.]*,\\d{2})',h:'([\\w.]+)',x:'(.+?)'};
+const GR={r:'((?:R\\$|US\\$|€) ?\\d[\\d.,]*\\d)',h:'([\\w.]+)',x:'(.+?)'};
 ['t','a'].forEach(k=>D[k].forEach(row=>{
   if(/\{[rhx]\}/.test(row[0])){const re='^'+row[0].split(/(\{[rhx]\})/).map(p=>/^\{[rhx]\}$/.test(p)?GR[p[1]]:esc(p)).join('')+'$';pats[k].push([new RegExp(re),row])}
   else exact[k].set(row[0],row)}));
@@ -5757,6 +5757,37 @@ function lookup(k,key,idx){let row=exact[k].get(key),caps=[];
   if(!row)return null;const tr=row[idx];return tr===row[0]?null:fill(tr,caps)}
 const norm=h=>h.replace(/\s+/g,' ').trim().replace(/(<b data-count="\d+">)\d+(<\/b>)/g,'$10$2');
 const TR=new Set(),TRA=new Set();
+/* moeda pelo país de origem (fuso horário), valores convertidos do real */
+const EURTZ=/^(Europe\/(Madrid|Lisbon|Paris|Berlin|Rome|Amsterdam|Brussels|Vienna|Dublin|Helsinki|Athens|Luxembourg|Malta|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Zagreb)|Atlantic\/(Canary|Azores|Madeira)|Africa\/Ceuta)$/;
+const BRTZ=/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Noronha|Santarem|Eirunepe)$/;
+let CUR='BRL';
+(function(){
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const q=(location.search.match(/[?&]moeda=(BRL|USD|EUR)/i)||[])[1];
+  if(q)CUR=q.toUpperCase();
+  else if(BRTZ.test(tz))CUR='BRL';
+  else if(EURTZ.test(tz))CUR='EUR';
+  else if(tz)CUR='USD';
+  else{const l=(navigator.language||'pt-BR');CUR=/^pt-BR/i.test(l)?'BRL':/^es-ES|^pt-PT/i.test(l)?'EUR':/^en|^es/i.test(l)?'USD':'BRL'}
+})();
+let RATE={USD:0.177,EUR:0.1654};
+try{const c=JSON.parse(localStorage.getItem('dsrate')||'null');if(c&&c.t>Date.now()-432e5&&c.r)RATE=c.r;else if(CUR!=='BRL'&&window.fetch){fetch('https://open.er-api.com/v6/latest/BRL').then(r=>r.json()).then(d=>{if(d&&d.rates&&d.rates.USD&&d.rates.EUR)localStorage.setItem('dsrate',JSON.stringify({t:Date.now(),r:{USD:d.rates.USD,EUR:d.rates.EUR}}))}).catch(()=>{})}}catch(e){}
+const PRICE=/R\$\s?(\d[\d.]*,\d{2})/g;
+function fmtCur(n){return CUR==='USD'?'US$ '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'€ '+n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})}
+function curPass(root){
+  if(CUR==='BRL'||!root)return;
+  if(root.closest&&root.closest('#lgate'))return;
+  if(document.body.querySelector('.admin,#admin')&&S&&S.view==='admin')return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];
+  while(n=w.nextNode()){if(n.nodeValue.indexOf('R$')>-1&&n.parentElement&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName))L.push(n)}
+  L.forEach(t=>{t.nodeValue=t.nodeValue.replace(PRICE,(m,v)=>fmtCur(parseFloat(v.replace(/\./g,'').replace(',','.'))*RATE[CUR]))})}
+const NOTE={pt:'Valores aproximados, convertidos do real pela cotação do dia. A cobrança segue a oferta da Hotmart.',en:'Approximate amounts, converted from Brazilian reais at the day\u2019s rate. The charge follows the Hotmart offer.',es:'Valores aproximados, convertidos desde reales brasileños al tipo de cambio del día. El cobro sigue la oferta de Hotmart.'};
+function curNote(){let e=document.getElementById('curnote');
+  if(CUR==='BRL'){if(e)e.remove();return}
+  if(!e){e=document.createElement('p');e.id='curnote';e.style.cssText='margin:0;padding:14px 20px;text-align:center;font-size:12px;color:#b9b0a6;background:#232224';const f=document.querySelector('footer.site');f&&f.parentNode.insertBefore(e,f)}
+  e.textContent=NOTE[LANG]}
+window.dsCur=()=>CUR;
+
 function onlyInline(el){for(const c of el.children){if(!INL.has(c.tagName)||!onlyInline(c))return false}return true}
 function doEl(el){
   if(el.__out!==undefined&&el.innerHTML===el.__out)return;
@@ -5783,17 +5814,17 @@ function setLang(l,save){
   if(save!==false){try{localStorage.setItem(LS,l);SAVED=true}catch(e){}}
   document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];
   document.body.classList.remove('l-pt','l-en','l-es');document.body.classList.add('l-'+l);
-  if(l!=='pt'){busy=true;try{walk(document.body)}finally{mo.takeRecords();busy=false}}
+  busy=true;try{if(l!=='pt')walk(document.body);curPass(document.body);curNote()}finally{mo.takeRecords();busy=false}
   paintSw();if(window.dvSync)window.dvSync(l)}
 window.dsSetLang=setLang;
 let busy=false,tm=0,pend=new Set();
 const mo=new MutationObserver(recs=>{
-  if(busy||LANG==='pt')return;
+  if(busy||(LANG==='pt'&&CUR==='BRL'))return;
   for(const r of recs){let n=r.type==='characterData'?r.target.parentElement:r.target;
     if(!n||n.nodeType!==1)continue;if(n.closest&&n.closest('[data-count],#lgate'))continue;
     while(n.parentElement&&INL.has(n.tagName))n=n.parentElement;pend.add(n)}
   if(!pend.size)return;cancelAnimationFrame(tm);
-  tm=requestAnimationFrame(()=>{busy=true;try{pend.forEach(n=>{if(n.isConnected)walk(n)})}finally{pend.clear();mo.takeRecords();busy=false}})});
+  tm=requestAnimationFrame(()=>{busy=true;try{pend.forEach(n=>{if(n.isConnected){if(LANG!=='pt')walk(n);curPass(n)}})}finally{pend.clear();mo.takeRecords();busy=false}})});
 mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 function gate(){
   if(SAVED)return;if(/[?&](gravar|teste)\b|#cliente/.test(location.href))return;
