@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261227040500">
+<meta name="build" content="20261227043000">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -2335,7 +2335,6 @@ html:not(.teste) .fab,html:not(.teste) .tp,html:not(.teste) .tpv,html:not(.teste
 .lsw button{appearance:none;border:1px solid rgba(244,240,234,.28);background:transparent;color:#F4F0EA;font:600 12px/1 inherit;font-family:inherit;min-width:36px;min-height:36px;padding:0 8px;border-radius:9px;cursor:pointer}
 .lsw button[aria-pressed=true]{background:#D9A679;border-color:#D9A679;color:#232224}
 .lsw button:focus-visible{outline:2px solid #D9A679;outline-offset:2px}
-body:not(.l-pt) #vids,body:not(.l-pt) #vdots,body:not(.l-pt) .vnav,body:not(.l-pt) #videos .wrap>p{display:none}
 #lgate{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 50% 30%,#3a3836 0,#232224 62%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;transition:opacity .35s}
 #lgate.out{opacity:0;pointer-events:none}
 #lgate .lg-in{width:min(420px,100%);text-align:center;color:#F4F0EA}
@@ -5810,6 +5809,7 @@ function walk(el){
 function restore(){
   TR.forEach(el=>{if(el.__pt!==undefined){el.innerHTML=el.__pt;delete el.__pt;delete el.__out}});TR.clear();
   TRA.forEach(el=>{const st=el.__att||{};for(const a in st)el.setAttribute(a,st[a].pt);delete el.__att});TRA.clear()}
+function covers(){const sf=LANG==='pt'?'':'.'+LANG;document.querySelectorAll('.vbox>img[src^="videos/"]').forEach(i=>{const m=i.getAttribute('src').match(/^videos\/(\d\d-[a-z0-9-]+?)(?:\.(?:en|es))?\.jpg(\?.*)?$/);if(m){const n='videos/'+m[1]+sf+'.jpg'+(m[2]||'');if(i.getAttribute('src')!==n)i.setAttribute('src',n)}})}
 function paintSw(){document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'))}
 function setLang(l,save){
   if(l!=='pt'&&!IDX[l])return;
@@ -5817,17 +5817,17 @@ function setLang(l,save){
   if(save!==false){try{localStorage.setItem(LS,l);SAVED=true}catch(e){}}
   document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];
   document.body.classList.remove('l-pt','l-en','l-es');document.body.classList.add('l-'+l);
-  busy=true;try{if(l!=='pt')walk(document.body);curPass(document.body);curNote()}finally{mo.takeRecords();busy=false}
+  busy=true;try{if(l!=='pt')walk(document.body);curPass(document.body);curNote();covers()}finally{mo.takeRecords();busy=false}
   paintSw();if(window.dvSync)window.dvSync(l)}
 window.dsSetLang=setLang;
 let busy=false,tm=0,pend=new Set();
 const mo=new MutationObserver(recs=>{
-  if(busy||(LANG==='pt'&&CUR==='BRL'))return;
+  if(busy)return;
   for(const r of recs){let n=r.type==='characterData'?r.target.parentElement:r.target;
     if(!n||n.nodeType!==1)continue;if(n.closest&&n.closest('[data-count],#lgate'))continue;
     while(n.parentElement&&INL.has(n.tagName))n=n.parentElement;pend.add(n)}
   if(!pend.size)return;cancelAnimationFrame(tm);
-  tm=requestAnimationFrame(()=>{busy=true;try{pend.forEach(n=>{if(n.isConnected){if(LANG!=='pt')walk(n);curPass(n)}})}finally{pend.clear();mo.takeRecords();busy=false}})});
+  tm=requestAnimationFrame(()=>{busy=true;try{pend.forEach(n=>{if(n.isConnected){if(LANG!=='pt')walk(n);curPass(n)}})}finally{covers();pend.clear();mo.takeRecords();busy=false}})});
 mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 function gate(){
   return;if(/[?&](gravar|teste)\b|#cliente/.test(location.href))return;
