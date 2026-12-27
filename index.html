@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261227043000">
+<meta name="build" content="20261227050000">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -5782,12 +5782,20 @@ function curPass(root){
   if(document.body.querySelector('.admin,#admin')&&S&&S.view==='admin')return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];
   while(n=w.nextNode()){if(n.nodeValue.indexOf('R$')>-1&&n.parentElement&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName))L.push(n)}
-  L.forEach(t=>{t.nodeValue=t.nodeValue.replace(PRICE,(m,v)=>fmtCur(parseFloat(v.replace(/\./g,'').replace(',','.'))*RATE[CUR]))})}
+  L.forEach(t=>{ORIG.has(t)||ORIG.set(t,t.nodeValue);t.nodeValue=t.nodeValue.replace(PRICE,(m,v)=>fmtCur(parseFloat(v.replace(/\./g,'').replace(',','.'))*RATE[CUR]))})}
 const NOTE={pt:'Valores aproximados, convertidos do real pela cotação do dia. A cobrança segue a oferta da Hotmart.',en:'Approximate amounts, converted from Brazilian reais at the day\u2019s rate. The charge follows the Hotmart offer.',es:'Valores aproximados, convertidos desde reales brasileños al tipo de cambio del día. El cobro sigue la oferta de Hotmart.'};
 function curNote(){let e=document.getElementById('curnote');
   if(CUR==='BRL'){if(e)e.remove();return}
   if(!e){e=document.createElement('p');e.id='curnote';e.style.cssText='margin:0;padding:14px 20px;text-align:center;font-size:12px;color:#b9b0a6;background:#232224';const f=document.querySelector('footer.site');f&&f.parentNode.insertBefore(e,f)}
   e.textContent=NOTE[LANG]}
+const ORIG=new Map();
+function revertCur(){ORIG.forEach((o,t)=>{if(t.isConnected)t.nodeValue=o});ORIG.clear()}
+function pickCur(l){
+  const q=(location.search.match(/[?&]moeda=(BRL|USD|EUR)/i)||[])[1];if(q)return q.toUpperCase();
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(l==='en')return 'USD';
+  if(l==='es')return (EURTZ.test(tz)||BRTZ.test(tz)||!tz)?'EUR':'USD';
+  return EURTZ.test(tz)?'EUR':'BRL'}
 window.dsCur=()=>CUR;
 
 function onlyInline(el){for(const c of el.children){if(!INL.has(c.tagName)||!onlyInline(c))return false}return true}
@@ -5813,7 +5821,7 @@ function covers(){const sf=LANG==='pt'?'':'.'+LANG;document.querySelectorAll('.v
 function paintSw(){document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'))}
 function setLang(l,save){
   if(l!=='pt'&&!IDX[l])return;
-  restore();LANG=l;window.DSLANG=l;
+  revertCur();restore();LANG=l;window.DSLANG=l;CUR=pickCur(l);
   if(save!==false){try{localStorage.setItem(LS,l);SAVED=true}catch(e){}}
   document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];
   document.body.classList.remove('l-pt','l-en','l-es');document.body.classList.add('l-'+l);
