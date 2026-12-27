@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<meta name="build" content="20261227050000">
+<meta name="build" content="20261227162500">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DiagnosticScan · Imagem Comunicação</title>
@@ -4426,6 +4426,8 @@ window.addEventListener(
 
 /* ---------- HOME ---------- */
 
+const VIDEO_LANGS = new Set(['01']);
+function vSuf(f){const l=window.DSLANG;return ((l==='en'||l==='es')&&VIDEO_LANGS.has(String(f).slice(0,2)))?'.'+l:'';}
 const VIDEOS = [
   {n:'01', f:'01-nao-e-o-algoritmo', t:'Não é o algoritmo', d:'0:37 · Diagnóstico de Perfil'},
   {n:'02', f:'02-bonito-nao-e-claro', t:'Bonito não é o mesmo que claro', d:'0:40 · Diagnóstico de Perfil'},
@@ -4449,7 +4451,7 @@ function bindVideos() {
     const play = () => {
       document.querySelectorAll('#vids video').forEach((x) => { x.pause(); x.closest('.vbox').classList.remove('on'); x.remove(); });
       const v = document.createElement('video');
-      v.src = 'videos/' + b.dataset.f + '.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+      v.src = 'videos/' + b.dataset.f + vSuf(b.dataset.f) + '.mp4'; v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
       v.poster = 'videos/' + b.dataset.f + '.jpg?v=6';
       b.appendChild(v); b.classList.add('on');
     };
@@ -5701,7 +5703,7 @@ lb.querySelector('.vx').addEventListener('click',close);lb.addEventListener('cli
 let tm=null;function paint(){}
 function close(){clearInterval(tm);if(!lb)return;const v=lb.querySelector('video');if(v){v.pause();v.remove()}lb.classList.remove('open');document.body.classList.remove('vlbon')}
 function open(box){if(!lb)mk();const f=box.dataset.f;let t=0;const inl=box.querySelector('video');if(inl){t=inl.currentTime||0;inl.pause()}
-const v=document.createElement('video');const pre=f.slice(0,2),pt=window.matchMedia&&matchMedia('(max-aspect-ratio:3/4)').matches;v.src='videos/'+f+((pt&&HAS_CEL.has(pre))?'-cel':'')+'.mp4';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.poster='videos/'+f+'.jpg?v=6';
+const v=document.createElement('video');const pre=f.slice(0,2),pt=window.matchMedia&&matchMedia('(max-aspect-ratio:3/4)').matches;const sx=vSuf(f);v.src='videos/'+f+sx+((!sx&&pt&&HAS_CEL.has(pre))?'-cel':'')+'.mp4';v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.poster='videos/'+f+'.jpg?v=6';
 v.addEventListener('loadedmetadata',()=>{if(t>0)try{v.currentTime=t}catch(e){}});lb.insertBefore(v,lb.querySelector('.vx'));['loadeddata','seeked','play','pause','timeupdate'].forEach(ev=>v.addEventListener(ev,paint));clearInterval(tm);tm=setInterval(paint,120);lb.classList.toggle('cov',!NEEDS_CEL.has(pre));lb.classList.add('open');document.body.classList.add('vlbon');const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vexp');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(b.closest('.vbox'))},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
